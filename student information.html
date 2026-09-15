@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Information Management System</h1>
+
+        <form id="studentForm">
+
+            <label for="name">Student Name:</label>
+            <input type="text" id="name" required>
+
+            <label for="roll">Roll Number:</label>
+            <input type="text" id="roll" required>
+
+            <label for="english">English Marks:</label>
+            <input type="number" id="english" min="0" max="100" required>
+
+            <label for="maths">Mathematics Marks:</label>
+            <input type="number" id="maths" min="0" max="100" required>
+
+            <label for="science">Science Marks:</label>
+            <input type="number" id="science" min="0" max="100" required>
+
+            <label for="computer">Computer Marks:</label>
+            <input type="number" id="computer" min="0" max="100" required>
+
+            <label for="social">Social Science Marks:</label>
+            <input type="number" id="social" min="0" max="100" required>
+
+            <button type="submit">Calculate Result</button>
+
+        </form>
+
+        <div id="result">
+
+            <h2>Student Result</h2>
+
+            <p><strong>Name:</strong> <span id="displayName"></span></p>
+            <p><strong>Roll Number:</strong> <span id="displayRoll"></span></p>
+            <p><strong>Total Marks:</strong> <span id="total"></span> / 500</p>
+            <p><strong>Percentage:</strong> <span id="percentage"></span>%</p>
+            <p><strong>Grade:</strong> <span id="grade"></span></p>
+            <p><strong>Result:</strong> <span id="status"></span></p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

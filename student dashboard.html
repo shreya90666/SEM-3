@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Science Department</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f6f8;
+    color: #222;
+    line-height: 1.6;
+  }
+  header {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 20px; }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+  }
+  nav a:hover { text-decoration: underline; }
+
+  .hero {
+    background: #274b7a;
+    color: #fff;
+    text-align: center;
+    padding: 50px 20px;
+  }
+  .hero h2 { font-size: 28px; margin-bottom: 10px; }
+  .hero p { max-width: 600px; margin: 0 auto; font-size: 15px; color: #dbe4f0; }
+
+  section { padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+  section h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-bottom: 3px solid #1e3a5f;
+    display: inline-block;
+    padding-bottom: 4px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 18px;
+  }
+  .card h4 { margin-bottom: 8px; color: #1e3a5f; }
+  .card p { font-size: 14px; color: #555; }
+
+  /* Dashboard */
+  #dashboard { background: #eef1f5; }
+
+  .box {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 24px;
+    max-width: 380px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .box p.note { margin-bottom: 12px; font-size: 14px; color: #555; }
+  .box input, .box select {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .box label {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    color: #555;
+    margin-top: 8px;
+  }
+  .box button {
+    width: 100%;
+    padding: 10px;
+    background: #1e3a5f;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .box button:hover { background: #274b7a; }
+  .box button.secondary {
+    background: #eee;
+    color: #222;
+    border: 1px solid #ccc;
+  }
+  .box button.secondary:hover { background: #ddd; }
+
+  .no-record-msg {
+    font-size: 16px;
+    font-weight: bold;
+    color: #b04a4a;
+    margin-bottom: 10px;
+  }
+
+  #loginWrap, #noRecordWrap, #formWrap, #dashApp { display: none; }
+  #loginWrap.active, #noRecordWrap.active, #formWrap.active, #dashApp.active { display: block; }
+
+  .dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .dash-header button {
+    background: #eee;
+    border: 1px solid #ccc;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .stat-box {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-box .val { font-size: 22px; font-weight: bold; color: #1e3a5f; }
+  .stat-box .lbl { font-size: 12px; color: #777; margin-top: 4px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #ddd;
+    margin-bottom: 24px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+  }
+  th { background: #1e3a5f; color: #fff; }
+  td.empty {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+  }
+
+  .badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #fff;
+  }
+  .badge.ok { background: #2e8b57; }
+  .badge.warn { background: #d99a2b; }
+
+  .search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .search-row input {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .search-row button {
+    background: #1e3a5f;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .search-row button:hover { background: #274b7a; }
+
+  .add-form {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .add-form input, .add-form select {
+    flex: 1;
+    min-width: 160px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .add-form button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: #1e3a5f;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .no-record {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 30px;
+    text-align: center;
+  }
+  .no-record p { margin-bottom: 12px; color: #555; }
+  .no-record button {
+    background: #1e3a5f;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .del-btn {
+    background: #c0392b;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+
+  .hidden { display: none; }
+
+  footer {
+    background: #1e3a5f;
+    color: #cfd8e3;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Data Science Department</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#faculty">Faculty</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#records">Records</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Department of Data Science</h2>
+  <p>Learn statistics, machine learning, and data engineering. Check your student dashboard below.</p>
+</div>
+
+<section id="about">
+  <h3>About the Department</h3>
+  <p>The Data Science Department teaches statistics, programming, machine learning, and data engineering.</p>
+</section>
+
+<section id="courses">
+  <h3>Courses Offered</h3>
+  <div class="grid">
+    <div class="card"><h4>Statistics & Probability</h4><p>Core foundations for data analysis and inference.</p></div>
+    <div class="card"><h4>Machine Learning</h4><p>Supervised and unsupervised learning techniques.</p></div>
+    <div class="card"><h4>Data Engineering</h4><p>Building pipelines and managing large datasets.</p></div>
+    <div class="card"><h4>Data Visualization</h4><p>Presenting data using charts and dashboards.</p></div>
+    <div class="card"><h4>Cloud Computing</h4><p>Deploying and scaling data systems on the cloud.</p></div>
+    <div class="card"><h4>Python for Data Science</h4><p>Programming skills for data analysis and automation.</p></div>
+  </div>
+</section>
+
+<section id="faculty">
+  <h3>Faculty</h3>
+  <div class="grid">
+    <div class="card"><h4>Dr. Anjali Rao</h4><p>Head of Department — Statistics & Econometrics</p></div>
+    <div class="card"><h4>Dr. Vivek Kumar</h4><p>Machine Learning</p></div>
+    <div class="card"><h4>Prof. Sana Neha</h4><p>Security Analytics</p></div>
+    <div class="card"><h4>Dr. Rohit Desai</h4><p>Data Engineering</p></div>
+  </div>
+</section>
+
+<section id="dashboard">
+  <h3>Student Dashboard</h3>
+
+  <!-- Step 1: Login -->
+  <div id="loginWrap" class="active">
+    <div class="box">
+      <p class="note">Enter your name to check your dashboard</p>
+      <input id="stuName" type="text" placeholder="Full name">
+      <button onclick="checkRecord()">Search</button>
+    </div>
+  </div>
+
+  <!-- Step 2: No record found -->
+  <div id="noRecordWrap">
+    <div class="box">
+      <p class="no-record-msg">No record found</p>
+      <p class="note">We could not find a dashboard for this name. You can fill the form to create one.</p>
+      <button onclick="showForm()">Fill Registration Form</button>
+      <button class="secondary" onclick="backToLogin()">Back</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Registration form -->
+  <div id="formWrap">
+    <div class="box">
+      <p class="note">Fill your details</p>
+      <label for="formName">Full name</label>
+      <input id="formName" type="text">
+      <label for="formYear">Year</label>
+      <select id="formYear">
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>Final Year</option>
+      </select>
+      <label for="formRoll">Roll number</label>
+      <input id="formRoll" type="text" placeholder="e.g. DS24001">
+      <button onclick="submitForm()">Create Record</button>
+      <button class="secondary" onclick="backToLogin()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Dashboard -->
+  <div id="dashApp">
+    <div class="dash-header">
+      <div>
+        <strong id="dashName">Student Name</strong><br>
+        <span id="dashMeta" style="font-size:13px; color:#777;"></span>
+      </div>
+      <button onclick="logoutDashboard()">Sign out</button>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="val" id="statGpa">-</div><div class="lbl">Current GPA</div></div>
+      <div class="stat-box"><div class="val" id="statAttendance">-</div><div class="lbl">Attendance</div></div>
+      <div class="stat-box"><div class="val" id="statCredits">-</div><div class="lbl">Credits Earned</div></div>
+      <div class="stat-box"><div class="val" id="statPending">-</div><div class="lbl">Pending Tasks</div></div>
+    </div>
+
+    <h4 style="margin-bottom:10px;">Enrolled Courses</h4>
+    <table id="coursesTable">
+      <tr><th>Code</th><th>Course</th><th>Instructor</th><th>Status</th></tr>
+    </table>
+
+    <h4 style="margin-bottom:10px;">Grades</h4>
+    <table id="gradesTable">
+      <tr><th>Course</th><th>Internal</th><th>Final</th><th>Grade</th></tr>
+    </table>
+
+    <h4 style="margin-bottom:10px;">Upcoming Deadlines</h4>
+    <table id="deadlinesTable">
+      <tr><th>Course</th><th>Task</th><th>Due</th></tr>
+    </table>
+  </div>
+</section>
+
+<section id="records">
+  <h3>Student Records</h3>
+
+  <div class="stat-grid" style="grid-template-columns: 200px;">
+    <div class="stat-box"><div class="val" id="totalCount">0</div><div class="lbl">Total Students</div></div>
+  </div>
+
+  <div class="search-row">
+    <input id="searchBox" type="text" placeholder="Search by name or roll number" oninput="renderStudents()">
+    <button onclick="showAddForm()">Add Student</button>
+  </div>
+
+  <div id="addFormBox" class="add-form hidden">
+    <input id="addName" type="text" placeholder="Full name">
+    <input id="addRoll" type="text" placeholder="Roll number">
+    <select id="addYear">
+      <option>1st Year</option>
+      <option>2nd Year</option>
+      <option>3rd Year</option>
+      <option>Final Year</option>
+    </select>
+    <input id="addCourse" type="text" placeholder="Course (e.g. B.Sc. Data Science)">
+    <div style="display:flex; gap:8px;">
+      <button onclick="addStudent()">Save Student</button>
+      <button onclick="hideAddForm()" style="background:#888;">Cancel</button>
+    </div>
+  </div>
+
+  <div id="studentTableWrap"></div>
+  <div id="noRecord" class="no-record hidden">
+    <p>No record found.</p>
+    <button onclick="showAddForm()">Add Student</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Data Science Department. Demo site — no real student data is stored.
+</footer>
+
+<script>
+// Simple in-memory records. Only this student has existing data.
+const records = {
+  "shreya sawan": {
+    name: "Shreya Sawan",
+    year: "2nd Year",
+    roll: "DS24012",
+    gpa: "8.42",
+    attendance: "88%",
+    credits: "96/160",
+    pending: "3",
+    courses: [
+      ["DS 210", "Statistics II", "Dr. Anjali Rao", "On track"],
+      ["DS 304", "Machine Learning", "Dr. Vivek Kumar", "On track"],
+      ["DS 340", "Cloud Computing", "Prof. Sana Neha", "Attention"],
+      ["DS 250", "Data Visualization", "Dr. Rohit Desai", "On track"]
+    ],
+    grades: [
+      ["Statistics II", "18/20", "72/80", "A"],
+      ["Machine Learning", "19/20", "75/80", "A+"],
+      ["Cloud Computing", "14/20", "58/80", "B"],
+      ["Data Visualization", "17/20", "70/80", "A"]
+    ],
+    deadlines: [
+      ["Machine Learning", "Assignment 3 - Decision Trees", "In 2 days"],
+      ["Statistics II", "Quiz - Hypothesis Testing", "In 4 days"],
+      ["Cloud Computing", "Lab - VM Provisioning", "In 6 days"]
+    ]
+  }
+};
+
+let pendingName = "";
+
+function showStep(id) {
+  ["loginWrap", "noRecordWrap", "formWrap", "dashApp"].forEach(s => {
+    document.getElementById(s).classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+}
+
+function checkRecord() {
+  const name = document.getElementById("stuName").value.trim();
+  if (!name) {
+    alert("Please enter a name.");
+    return;
+  }
+  pendingName = name;
+  const key = name.toLowerCase();
+  if (records[key]) {
+    loadDashboard(records[key]);
+  } else {
+    showStep("noRecordWrap");
+  }
+}
+
+function showForm() {
+  document.getElementById("formName").value = pendingName;
+  showStep("formWrap");
+}
+
+function backToLogin() {
+  document.getElementById("stuName").value = "";
+  showStep("loginWrap");
+}
+
+function submitForm() {
+  const name = document.getElementById("formName").value.trim();
+  const year = document.getElementById("formYear").value;
+  const roll = document.getElementById("formRoll").value.trim();
+  if (!name || !roll) {
+    alert("Please fill in your name and roll number.");
+    return;
+  }
+  const newRecord = {
+    name: name,
+    year: year,
+    roll: roll,
+    gpa: "-",
+    attendance: "-",
+    credits: "-",
+    pending: "0",
+    courses: [],
+    grades: [],
+    deadlines: []
+  };
+  records[name.toLowerCase()] = newRecord;
+  loadDashboard(newRecord);
+}
+
+function loadDashboard(record) {
+  document.getElementById("dashName").textContent = record.name;
+  document.getElementById("dashMeta").textContent = "B.Sc. Data Science · " + record.year + " · Roll No: " + record.roll;
+  document.getElementById("statGpa").textContent = record.gpa;
+  document.getElementById("statAttendance").textContent = record.attendance;
+  document.getElementById("statCredits").textContent = record.credits;
+  document.getElementById("statPending").textContent = record.pending;
+
+  fillTable("coursesTable", record.courses, 4, row =>
+    `<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td><span class="badge ${row[3] === "On track" ? "ok" : "warn"}">${row[3]}</span></td>`
+  );
+  fillTable("gradesTable", record.grades, 4, row =>
+    `<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td>`
+  );
+  fillTable("deadlinesTable", record.deadlines, 3, row =>
+    `<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td>`
+  );
+
+  showStep("dashApp");
+}
+
+function fillTable(tableId, rows, colCount, rowTemplate) {
+  const table = document.getElementById(tableId);
+  // remove all rows except header
+  while (table.rows.length > 1) {
+    table.deleteRow(1);
+  }
+  if (rows.length === 0) {
+    const tr = table.insertRow();
+    const td = tr.insertCell();
+    td.colSpan = colCount;
+    td.className = "empty";
+    td.textContent = "No record found";
+    return;
+  }
+  rows.forEach(row => {
+    const tr = table.insertRow();
+    tr.innerHTML = rowTemplate(row);
+  });
+}
+
+function logoutDashboard() {
+  pendingName = "";
+  document.getElementById("stuName").value = "";
+  showStep("loginWrap");
+}
+
+// ---- Student Records (list, add, search, delete) ----
+let students = [
+  { name: "Shreya Sharma", roll: "DS24012", year: "2nd Year", course: "B.Sc. Data Science" },
+  { name: "Arjun Mehta", roll: "DS24013", year: "3rd Year", course: "B.Sc. Data Science" },
+  { name: "Priya Nair", roll: "DS24014", year: "1st Year", course: "B.Sc. Data Science" }
+];
+
+function showAddForm() {
+  document.getElementById("addFormBox").classList.remove("hidden");
+}
+function hideAddForm() {
+  document.getElementById("addFormBox").classList.add("hidden");
+  document.getElementById("addName").value = "";
+  document.getElementById("addRoll").value = "";
+  document.getElementById("addCourse").value = "";
+}
+
+function addStudent() {
+  const name = document.getElementById("addName").value.trim();
+  const roll = document.getElementById("addRoll").value.trim();
+  const year = document.getElementById("addYear").value;
+  const course = document.getElementById("addCourse").value.trim() || "B.Sc. Data Science";
+
+  if (!name || !roll) {
+    alert("Please enter both name and roll number.");
+    return;
+  }
+
+  students.push({ name, roll, year, course });
+  hideAddForm();
+  renderStudents();
+}
+
+function deleteStudent(roll) {
+  students = students.filter(s => s.roll !== roll);
+  renderStudents();
+}
+
+function renderStudents() {
+  const search = document.getElementById("searchBox").value.trim().toLowerCase();
+  const filtered = students.filter(s =>
+    s.name.toLowerCase().includes(search) || s.roll.toLowerCase().includes(search)
+  );
+
+  document.getElementById("totalCount").textContent = students.length;
+
+  const wrap = document.getElementById("studentTableWrap");
+  const noRecord = document.getElementById("noRecord");
+
+  if (filtered.length === 0) {
+    wrap.innerHTML = "";
+    noRecord.classList.remove("hidden");
+    return;
+  }
+
+  noRecord.classList.add("hidden");
+
+  let html = "<table><tr><th>Name</th><th>Roll Number</th><th>Year</th><th>Course</th><th>Action</th></tr>";
+  filtered.forEach(s => {
+    html += `<tr>
+      <td>${s.name}</td>
+      <td>${s.roll}</td>
+      <td>${s.year}</td>
+      <td>${s.course}</td>
+      <td><button class="del-btn" onclick="deleteStudent('${s.roll}')">Delete</button></td>
+    </tr>`;
+  });
+  html += "</table>";
+  wrap.innerHTML = html;
+}
+
+renderStudents();
+</script>
+
+</body>
+</html>

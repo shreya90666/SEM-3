@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Science Department</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f6f8;
+    color: #222;
+    line-height: 1.6;
+  }
+  header {
+    background: #1e3a5f;
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  header h1 { font-size: 20px; }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+  }
+  nav a :hover {text-decoration: underline ; }
+  
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Data Science Department</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#faculty">Faculty</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#records">Records</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Department of Data Science</h2>
+  <p>Learn statistics, machine learning, and data engineering. Check your student dashboard below.</p>
+</div>
+
+<section id="about">
+  <h3>About the Department</h3>
+  <p>The Data Science Department teaches statistics, programming, machine learning, and data engineering.</p>
+</section>
+
+<section id="courses">
+  <h3>Courses Offered</h3>
+  <div class="grid">
+    <div class="card"><h4>Statistics & Probability</h4><p>Core foundations for data analysis and inference.</p></div>
+    <div class="card"><h4>Machine Learning</h4><p>Supervised and unsupervised learning techniques.</p></div>
+    <div class="card"><h4>Data Engineering</h4><p>Building pipelines and managing large datasets.</p></div>
+    <div class="card"><h4>Data Visualization</h4><p>Presenting data using charts and dashboards.</p></div>
+    <div class="card"><h4>Cloud Computing</h4><p>Deploying and scaling data systems on the cloud.</p></div>
+    <div class="card"><h4>Python for Data Science</h4><p>Programming skills for data analysis and automation.</p></div>
+  </div>
+</section>
+
+<section id="faculty">
+  <h3>Faculty</h3>
+  <div class="grid">
+    <div class="card"><h4>Dr. Anjali Rao</h4><p>Head of Department — Statistics & Econometrics</p></div>
+    <div class="card"><h4>Dr. Vivek Kumar</h4><p>Machine Learning</p></div>
+    <div class="card"><h4>Prof. Sana Neha</h4><p>Security Analytics</p></div>
+    <div class="card"><h4>Dr. Rohit Desai</h4><p>Data Engineering</p></div>
+  </div>
+
+  <!-- Step 3: Registration form -->
+  <div id="formWrap">
+    <div class="box">
+      <p class="note">Fill your details</p>
+      <label for="formName">Full name</label>
+      <input id="formName" type="text">
+      <label for="formYear">Year</label>
+      <select id="formYear">
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>Final Year</option>
+      </select>
+      <label for="formRoll">Roll number</label>
+      <input id="formRoll" type="text" placeholder="e.g. DS24001">
+      <button onclick="submitForm()">Create Record</button>
+      <button class="secondary" onclick="backToLogin()">Cancel</button>
+    </div>
+  </div>

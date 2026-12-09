@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f2f5f9; color: #1f2937; margin: 0; }
+        header { background: #17365d; color: white; padding: 25px; text-align: center; }
+        header h1 { margin: 0 0 8px; }
+        header p { margin: 0; color: #dbeafe; }
+        main { max-width: 900px; margin: 28px auto; padding: 0 16px; }
+        section { background: white; padding: 24px; margin-bottom: 22px; border-radius: 10px; box-shadow: 0 3px 12px #17365d12; }
+        h2 { margin-top: 0; font-size: 20px; color: #17365d; }
+        .fields { display: grid; grid-template-columns: 1fr 110px 1fr; gap: 14px; }
+        label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 7px; }
+        input { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 5px; font: inherit; }
+        button { background: #176b4d; color: white; padding: 11px 18px; border: 0; border-radius: 5px; cursor: pointer; font: inherit; font-weight: bold; }
+        button:hover { background: #10563d; }
+        button:disabled { opacity: .6; cursor: wait; }
+        form button { margin-top: 16px; }
+        #message { margin: 12px 0 0; min-height: 18px; color: #176b4d; }
+        #message.error, #tableMessage { color: #b91c1c; }
+        .table-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .table-heading h2 { margin: 0; }
+        #count { font-size: 14px; font-weight: normal; color: #526579; }
+        .table-wrap { overflow-x: auto; margin-top: 18px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        th { background: #e9eff7; color: #17365d; }
+        tbody tr:nth-child(even) { background: #f8fafc; }
+        @media (max-width: 600px) { .fields { grid-template-columns: 1fr; } section { padding: 18px; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Student Management System</h1>
+        <p>Add student details and view the records stored in MongoDB.</p>
+    </header>
+    <main>
+        <section>
+            <h2>Add New Student</h2>
+            <form id="studentForm">
+                <div class="fields">
+                    <div><label for="name">Student Name</label><input id="name" name="name" type="text" placeholder="Enter name" required></div>
+                    <div><label for="age">Age</label><input id="age" name="age" type="number" min="1" max="120" step="1" placeholder="Age" required></div>
+                    <div><label for="course">Course</label><input id="course" name="course" type="text" placeholder="e.g. BTech CSE" required></div>
+                </div>
+                <button id="saveButton" type="submit">Add Student</button>
+                <p id="message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+        <section>
+            <div class="table-heading">
+                <h2>Student Records <span id="count"></span></h2>
+                <button id="refreshButton" type="button">Refresh Records</button>
+            </div>
+            <p id="tableMessage" role="status" aria-live="polite" hidden></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>S.No.</th><th>Name</th><th>Age</th><th>Course</th></tr></thead>
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script>
+        const form = document.getElementById('studentForm');
+        const message = document.getElementById('message');
+        const table = document.getElementById('studentTable');
+        const count = document.getElementById('count');
+        const tableMessage = document.getElementById('tableMessage');
+        const saveButton = document.getElementById('saveButton');
+
+        // GET: Load existing students from MongoDB through Express.
+        async function loadStudents() {
+            tableMessage.hidden = true;
+            try {
+                const response = await fetch('/students', { cache: 'no-store' });
+                if (!response.ok) throw new Error('Could not load students.');
+                const students = await response.json();
+                table.replaceChildren();
+                students.forEach((student, index) => {
+                    const row = table.insertRow();
+                    [index + 1, student.name, student.age, student.course].forEach(value => {
+                        row.insertCell().textContent = value ?? '';
+                    });
+                });
+                count.textContent = `(${students.length} students)`;
+            } catch (error) {
+                tableMessage.textContent = 'Could not load records. Check that the Express server and MongoDB are running.';
+                tableMessage.hidden = false;
+            }
+        }
+
+        // POST: Send form details to Express, which saves them in MongoDB.
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const student = {
+                name: document.getElementById('name').value.trim(),
+                age: Number(document.getElementById('age').value),
+                course: document.getElementById('course').value.trim()
+            };
+            message.className = '';
+            if (!student.name || !student.course) {
+                message.className = 'error';
+                message.textContent = 'Please enter a name and course.';
+                return;
+            }
+            saveButton.disabled = true;
+            message.textContent = 'Saving...';
+            try {
+                const response = await fetch('/students', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(student)
+                });
+                if (!response.ok) throw new Error('Request failed.');
+                message.textContent = 'Student added successfully!';
+                form.reset();
+                await loadStudents();
+            } catch (error) {
+                message.className = 'error';
+                message.textContent = 'Could not confirm the save. Refresh records before trying again.';
+            } finally {
+                saveButton.disabled = false;
+            }
+        });
+
+        document.getElementById('refreshButton').addEventListener('click', loadStudents);
+        loadStudents();
+    </script>
+</body>
+</html>

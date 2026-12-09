@@ -1,0 +1,23 @@
+
+[
+  {"name": "Priya", "age": 21, "course": "BTech CSE"},
+  {"name": "Amit", "age": 19, "course": "BCA"},
+  {"name": "Sneha", "age": 22, "course": "MCA"},
+  {"name": "Vikas", "age": 20, "course": "BSc IT"},
+  {"name": "Neha", "age": 21, "course": "BTech IT"},
+  {"name": "Rahul", "age": 20, "course": "BTech CSE"},
+  {"name": "Ananya", "age": 19, "course": "BCA"},
+  {"name": "Rohan", "age": 22, "course": "MCA"},
+  {"name": "Ishita", "age": 20, "course": "BTech IT"},
+  {"name": "Arjun", "age": 21, "course": "BTech CSE"},
+  {"name": "Kavya", "age": 19, "course": "BSc IT"},
+  {"name": "Aditya", "age": 20, "course": "BTech CSE"},
+  {"name": "Meera", "age": 22, "course": "MCA"},
+  {"name": "Karan", "age": 21, "course": "BCA"},
+  {"name": "Riya", "age": 20, "course": "BTech IT"},
+  {"name": "Dev", "age": 19, "course": "BSc IT"},
+  {"name": "Sakshi", "age": 21, "course": "BTech CSE"},
+  {"name": "Nikhil", "age": 22, "course": "MCA"},
+  {"name": "Aditi", "age": 20, "course": "BCA"},
+  {"name": "Varun", "age": 21, "course": "BTech IT"}
+]

@@ -1,64 +1,180 @@
-# Full Stack Development • Semester 3
+# Full Stack Development Lab - Semester 3
 
-Shreya Sawan | CSE-DS-A | ABES Engineering College
+This repository contains my Full Stack Development lab experiments performed during the third semester of my B.Tech. It covers backend development, event handling, file operations, API development and database management using Node.js, Express.js and MongoDB.
 
-## Setup
+## Student Details
 
-Keep this folder inside your existing repository. Open Experiment in VS Code and run `npm ci` here once. Use Node.js 22 or 24 and npm. Only Experiments 7–9 require a running local MongoDB service. The shell scripts require mongosh on PATH.
+- **Name:** Shreya Sawan
+- **Roll Number:** 2500321540177
+- **Branch:** CSE-DS-A
+- **Semester:** 3rd
+- **College:** ABES Engineering College, Ghaziabad
 
-Run one server at a time. Press Ctrl+C to stop it before starting another. These are local classroom demos. Use a practice database. Do not expose the servers to the public internet.
+## List of Experiments
 
-## Commands from Experiment
+| Experiment | Description | Tools and Technologies |
+|------------|-------------|------------------------|
+| [Experiment 01](./Experiment%2001) | Custom EventEmitter, DOM-like event handling and visualization of the event loop | Node.js, Events Module |
+| [Experiment 02](./Experiment%2002) | Perform CRUD operations on files using synchronous and asynchronous methods | Node.js, File System Module |
+| [Experiment 03](./Experiment%2003) | Create a basic HTTP server that returns Hello World with headers and status code | Node.js, HTTP Module |
+| [Experiment 04](./Experiment%2004) | Create a GraphQL API and perform queries and mutations | Express.js, GraphQL, GraphiQL |
+| [Experiment 05](./Experiment%2005) | Implement GET, POST, PUT and DELETE HTTP methods | Node.js, HTTP Module, Postman |
+| [Experiment 06](./Experiment%2006) | Create an Express server serving Home, About and Contact pages | Express.js, HTML, CSS, FS Module |
+| [Experiment 07](./Experiment%2007) | Set up MongoDB and create a student database and collection | MongoDB, MongoDB Compass, Mongosh |
+| [Experiment 08](./Experiment%2008) | Perform insert, find, update and delete operations on student records | MongoDB, Mongosh |
+| [Experiment 09](./Experiment%2009) | Develop a Student Management System with REST API and database connectivity | Node.js, Express.js, MongoDB, Mongoose, HTML, CSS, JavaScript, Postman |
 
-| Experiment | PowerShell command | What to check |
-|---|---|---|
-| 1(a) | `node "Experiment 01/eventemitter.js"` | Greeting and exit |
-| 1(b) | `node "Experiment 01/eventmouseover.js"` | Click and mouseover |
-| 1(c) | `node "Experiment 01/eventloop.js"` | Wait five seconds for the timer |
-| 2 | `node "Experiment 02/sync.js"` followed by `node "Experiment 02/async.js"` | Both scripts create, read, append to and remove their own demo file. Existing demo files are protected. |
-| 3 | `node "Experiment 03/http_server.js"` | Open http://localhost:3000 and inspect Network for status and headers |
-| 4 | `node "Experiment 04/server.js"` | Open http://localhost:4000/graphql |
-| 5 | `node "Experiment 05/http_method.js"` | Use the requests below |
-| 6 | `node "Experiment 06/server_express.js"` | Open http://localhost:3000 and follow About and Contact |
-| 7 | `mongosh --quiet --file "Experiment 07/setup.mongodb.js"` | Refresh Compass and expand studentDB → students |
-| 8 | `mongosh --quiet --file "Experiment 08/crud.mongodb.js"` | Each run adds five records, updates one and deletes one from that batch. Four remain. The age query includes existing records. |
-| 9 | `node "Experiment 09/studentApp.js"` | Open http://localhost:5000 and http://localhost:5000/students |
+## Tools and Technologies Used
 
-## Experiment 4
+### Frontend
+- HTML5
+- CSS3
+- JavaScript
+- Fetch API
 
-Run one operation at a time. Restart the server to reset the in-memory records. The lab uses express-graphql for syllabus compatibility.
+### Backend
+- Node.js
+- Express.js
+- GraphQL
+- REST API
 
-```graphql
-query { students { id name branch semester cgpa } }
+### Database
+- MongoDB
+- Mongoose
+- MongoDB Compass
+- MongoDB Shell (Mongosh)
+
+### Development and Testing Tools
+- Visual Studio Code
+- Postman
+- GraphiQL
+- Git and GitHub
+- npm
+
+## Folder Structure
+
+Experiment/
+├── Experiment 01/
+│   ├── eventemitter.js
+│   ├── eventmouseover.js
+│   └── eventloop.js
+├── Experiment 02/
+│   ├── sync.js
+│   └── async.js
+├── Experiment 03/
+│   └── http_server.js
+├── Experiment 04/
+│   └── server.js
+├── Experiment 05/
+│   └── http_method.js
+├── Experiment 06/
+│   ├── server_express.js
+│   ├── home.html
+│   ├── about.html
+│   ├── contact.html
+│   └── style.css
+├── Experiment 07/
+│   └── setup.mongodb.js
+├── Experiment 08/
+│   └── crud.mongodb.js
+├── Experiment 09/
+│   ├── studentApp.js
+│   ├── studentForm.html
+│   └── Student API.postman_collection.json
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB
+- MongoDB Shell
+- Visual Studio Code
+- Postman
+
+### Install Dependencies
+
+Open the Experiment folder in VS Code and run:
+
+```bash
+npm install
 ```
 
-```graphql
-mutation { updateStudent(id:"2", name:"Shreya Sawan", cgpa:9.2) { id name cgpa } }
+### MongoDB Connection
+
+Ensure that the MongoDB service is running locally.
+
+```text
+mongodb://127.0.0.1:27017/studentDB
 ```
 
-```graphql
-mutation { deleteStudent(id:"1") }
-```
+## Running the Experiments
 
-```graphql
-query { students { name cgpa } }
-```
+| Experiment | Command |
+|------------|---------|
+| 01(a) | `node "Experiment 01/eventemitter.js"` |
+| 01(b) | `node "Experiment 01/eventmouseover.js"` |
+| 01(c) | `node "Experiment 01/eventloop.js"` |
+| 02(a) | `node "Experiment 02/sync.js"` |
+| 02(b) | `node "Experiment 02/async.js"` |
+| 03 | `node "Experiment 03/http_server.js"` |
+| 04 | `node "Experiment 04/server.js"` |
+| 05 | `node "Experiment 05/http_method.js"` |
+| 06 | `node "Experiment 06/server_express.js"` |
+| 07 | `mongosh --file "Experiment 07/setup.mongodb.js"` |
+| 08 | `mongosh --file "Experiment 08/crud.mongodb.js"` |
+| 09 | `node "Experiment 09/studentApp.js"` |
 
-## Experiment 5
+## Server Ports
 
-In Postman use http://localhost:3000/data for each method. Select Body → raw → Text for POST and PUT.
+| Experiment | URL |
+|------------|-----|
+| HTTP Server | http://localhost:3000 |
+| GraphQL API | http://localhost:4000/graphql |
+| HTTP Methods | http://localhost:3000/data |
+| Express Website | http://localhost:3000 |
+| Student Management System | http://localhost:5000 |
+| Student Records | http://localhost:5000/students |
 
-| Method | Body | Expected status |
-|---|---|---|
-| GET | Leave empty | 200 |
-| POST | Hello world, I am Shreya Sawan | 201 |
-| PUT | Hello world, I am Shreya Sawan, I am from India | 200 |
-| DELETE | Leave empty | 200 |
+Stop the previous server using Ctrl+C before starting another server on the same port.
 
-## Experiment 9
+## REST API Endpoints
 
-The form adds and lists students. Import Student API.postman_collection.json into Postman. Send Add student first. Confirm a 201 response and a fresh studentId before running List, Get by ID, Update and Delete. Only use a new test record for the update and deletion. The server defaults to mongodb://127.0.0.1:27017/studentDB and accepts MONGO_URI and PORT environment variables. Keep private credentials out of Git.
+The Student Management System supports the following operations.
 
-## GitHub
+| HTTP Method | Endpoint | Function |
+|-------------|----------|----------|
+| POST | `/students` | Add a new student |
+| GET | `/students` | Retrieve all students |
+| GET | `/students/:id` | Retrieve a student by ID |
+| PUT | `/students/:id` | Update student details |
+| DELETE | `/students/:id` | Delete a student |
 
-From the parent repository, run `git status`, then `git add -- Experiment` and `git diff --cached --stat`. Check that only intended files are staged before committing. The nested .gitignore excludes node_modules and .env.
+## Learning Outcomes
+
+Through these experiments, I learned how to:
+
+- Understand event-driven programming and the Node.js event loop.
+- Perform synchronous and asynchronous file operations.
+- Create and manage HTTP servers.
+- Implement routing using Express.js.
+- Execute GraphQL queries and mutations.
+- Perform CRUD operations using MongoDB.
+- Connect frontend applications with backend servers.
+- Develop and test REST APIs using Postman.
+- Manage project files using Git and GitHub.
+
+## Author
+
+**Shreya Sawan**
+
+B.Tech - Computer Science and Engineering (Data Science)
+
+ABES Engineering College, Ghaziabad
+
+[GitHub Profile](https://github.com/shreya90666)

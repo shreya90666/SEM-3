@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const file = path.join(__dirname, 'crud-demo.txt');
+fs.writeFileSync(file, 'Welcome to FSD', { encoding: 'utf8', flag: 'wx' });
+console.log('File created');
+console.log('Read:', fs.readFileSync(file, 'utf8'));
+fs.appendFileSync(file, '\nSemester: 3', 'utf8');
+console.log('Updated:', fs.readFileSync(file, 'utf8'));
+fs.unlinkSync(file);
+console.log('File deleted:', !fs.existsSync(file));

@@ -1,0 +1,11 @@
+{
+  "name": "semester-3-fsd-assignments",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "events": "node \"Assignment 2/Student_activity.js\"",
+    "website": "node \"Assignment 3/exp.js\"",
+    "api": "node \"Assignment 4/exp9.js\""
+  },
+  "dependencies": { "express": "^4.22.1" }
+}

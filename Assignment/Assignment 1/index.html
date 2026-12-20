@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JavaScript Beginner Quiz</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- =========================
+             STUDENT INFORMATION PAGE
+        ========================== -->
+
+        <div id="infoPage">
+
+            <h1>🌿 JavaScript Quiz</h1>
+
+            <p class="subtitle">
+                Test your JavaScript basics!
+            </p>
+
+            <form id="infoForm">
+
+                <label>Enter Your Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+
+                <label>Branch</label>
+
+                <input
+                    type="text"
+                    id="branch"
+                    placeholder="Example: CSE-DS"
+                    required
+                >
+
+
+                <label>Year</label>
+
+                <select id="year" required>
+
+                    <option value="">Select Year</option>
+
+                    <option value="1st Year">
+                        1st Year
+                    </option>
+
+                    <option value="2nd Year">
+                        2nd Year
+                    </option>
+
+                    <option value="3rd Year">
+                        3rd Year
+                    </option>
+
+                    <option value="4th Year">
+                        4th Year
+                    </option>
+
+                </select>
+
+
+                <button type="submit">
+                    Start Quiz →
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- =========================
+             QUIZ PAGE
+        ========================== -->
+
+        <div id="quizPage" class="hidden">
+
+            <div class="quiz-top">
+
+                <span id="questionNumber">
+                    Question 1 of 5
+                </span>
+
+            </div>
+
+
+            <h1>JavaScript Quiz</h1>
+
+
+            <!-- Question will appear here -->
+
+            <div id="questionContainer"></div>
+
+
+            <button id="nextButton">
+                Next Question →
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             RESULT PAGE
+        ========================== -->
+
+        <div id="resultPage" class="hidden">
+
+            <h1>🎉 Quiz Completed!</h1>
+
+            <h2 id="resultName"></h2>
+
+            <div id="score"></div>
+
+            <p id="resultMessage"></p>
+
+            <button onclick="restartQuiz()">
+                Try Again
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+

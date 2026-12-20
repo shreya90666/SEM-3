@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "Assignment 4 - Student API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add student",
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3000/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Shreya\",\n  \"rollno\": \"2500321540177\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:3000/students"
+      }
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "url": "http://127.0.0.1:3000/students/2500321540177",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Shreya Sawan\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "url": "http://127.0.0.1:3000/students/2500321540177"
+      }
+    }
+  ]
+}

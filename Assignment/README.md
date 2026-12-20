@@ -35,6 +35,11 @@ The API stores records in memory. Restarting the server clears them. A duplicate
 
 Assignment 3 also includes a separate database practice script. With MongoDB running locally and MongoDB Shell installed, run `mongosh --file "Assignment 3/playground-2.mongodb.js"`. It inserts a sample record in `college_db.students` only if that roll number is missing. Neither Express server requires MongoDB.
 
-## Reference
+## Learning Outcomes
 
-The assignment topics follow [Priyanshu's Semester 3 assignment list](https://github.com/priyanshuwork127/fsd_sem3/tree/main/Assignment).
+- Understanding event-driven programming in Node.js.
+- Working with DOM manipulation and JavaScript events.
+- Implementing middleware and routing using Express.js.
+- Performing CRUD operations using REST APIs.
+- Testing API endpoints using Postman.
+- Managing projects using Git and GitHub.

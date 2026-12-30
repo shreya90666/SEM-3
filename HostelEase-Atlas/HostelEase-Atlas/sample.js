@@ -1,0 +1,42 @@
+export default [
+  [
+    "Leaking washbasin tap",
+    "B-204",
+    0,
+    0,
+    "Water drips continuously under the sink.",
+  ],
+  [
+    "Ceiling fan not working",
+    "A-112",
+    1,
+    2,
+    "The fan stops after a few minutes.",
+  ],
+  ["Weak Wi-Fi signal", "B-308", 2, 1, "Connection drops near the study desk."],
+  [
+    "Washroom needs cleaning",
+    "B-204",
+    3,
+    3,
+    "Please clean the floor near the entrance.",
+  ],
+  ["Broken study chair", "A-207", 4, 0, "The backrest is loose."],
+  [
+    "Tube light flickering",
+    "B-204",
+    1,
+    2,
+    "The light above the desk keeps flickering.",
+  ],
+  ["Blocked drain", "A-104", 0, 3, "Water drains slowly."],
+  ["Loose cupboard handle", "C-202", 4, 3, "The handle has come off."],
+].map(([title, room, cat, state, note], i) => ({
+  title,
+  room,
+  cat,
+  state,
+  note,
+  id: 128 - i,
+  time: Date.now() - [12, 45, 90, 150, 280, 390, 1430, 2300][i] * 60000,
+}));
